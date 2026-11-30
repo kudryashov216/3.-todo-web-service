@@ -3,6 +3,6 @@ package handlers
 import "net/http"
 
 type Handlers interface {
-	TasksCollection(w http.ResponseWriter, r *http.Request)
-	TaskItem(w http.ResponseWriter, r *http.Request)
+	TasksCollection(rw http.ResponseWriter, r *http.Request)
+	TaskItem(rw http.ResponseWriter, r *http.Request)
 }

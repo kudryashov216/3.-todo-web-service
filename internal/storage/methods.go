@@ -5,6 +5,7 @@ import "tasks-api/internal/models"
 func NewStorage() MemStorage {
 
 	var storage Storage
+	storage.tasks = models.NewModelTaks()
 
 	return &storage
 

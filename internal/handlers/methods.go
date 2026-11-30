@@ -11,10 +11,14 @@ func NewHandler(storage storage.MemStorage) Handlers {
 
 }
 
-func (h *Handler) TasksCollection(w http.ResponseWriter, r *http.Request) {
+func (h *Handler) TasksCollection(rw http.ResponseWriter, r *http.Request) {
+
+	rw.Write([]byte("Hello1"))
 
 }
 
-func (h *Handler) TaskItem(w http.ResponseWriter, r *http.Request) {
+func (h *Handler) TaskItem(rw http.ResponseWriter, r *http.Request) {
+
+	rw.Write([]byte("Hello2"))
 
 }
