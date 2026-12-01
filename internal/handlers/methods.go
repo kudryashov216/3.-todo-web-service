@@ -10,6 +10,12 @@ import (
 	"tasks-api/internal/storage"
 )
 
+type answerReq struct {
+	Status  int
+	Message string
+	Data    any
+}
+
 func NewHandler(storage storage.MemStorage) Handlers {
 
 	return &Handler{Store: storage}
@@ -24,6 +30,17 @@ func (h *Handler) TasksCollection(rw http.ResponseWriter, r *http.Request) {
 
 	switch method {
 	case methods.GET:
+
+		var response answerReq
+
+		response.Status = 200
+		response.Message = "Данные получены успешно!"
+		response.Data = h.Store.List()
+
+		resp, _ := json.Marshal(response)
+
+		rw.Write(resp)
+
 	case methods.POST:
 
 		var answer models.Task
@@ -41,24 +58,23 @@ func (h *Handler) TasksCollection(rw http.ResponseWriter, r *http.Request) {
 
 		h.Store.Create(task)
 
-		fmt.Println(h.Store.List())
-		fmt.Println(len(h.Store.List()))
+		var response answerReq
+
+		response.Status = 200
+		response.Message = "Задача создана успешно!"
+
+		resp, _ := json.Marshal(response)
+
+		rw.Write(resp)
 
 	default:
 
-		type answer struct {
-			Status  int
-			Message string
-		}
-
-		var response answer
+		var response answerReq
 
 		response.Status = 405
 		response.Message = "Данный метод не поддерживается!"
 
 		resp, _ := json.Marshal(response)
-
-		fmt.Println(string(resp))
 
 		rw.Write(resp)
 
@@ -68,8 +84,45 @@ func (h *Handler) TasksCollection(rw http.ResponseWriter, r *http.Request) {
 
 func (h *Handler) TaskItem(rw http.ResponseWriter, r *http.Request) {
 
-	// method := r.Method
+	method := r.Method
 
-	rw.Write([]byte("Hello2"))
+	body, _ := io.ReadAll(r.Body)
+
+	var answer int
+	json.Unmarshal(body, &answer)
+
+	switch method {
+	case methods.GET:
+
+		id := answer
+
+		for _, task := range h.Store.List() {
+
+			if task.ID == id {
+				var response answerReq
+				response.Message = "Ok"
+				response.Status = 200
+				response.Data = task
+				resp, _ := json.Marshal(response)
+				rw.Write(resp)
+				break
+			}
+
+		}
+
+	case methods.DELETE:
+	case methods.PUT:
+	default:
+
+		var response answerReq
+
+		response.Status = 405
+		response.Message = "Данный метод не поддерживается!"
+
+		resp, _ := json.Marshal(response)
+
+		rw.Write(resp)
+
+	}
 
 }
