@@ -1,25 +1,28 @@
 package storage
 
-import "tasks-api/internal/models"
+import (
+	"tasks-api/internal/models"
+)
 
 func NewStorage() MemStorage {
 
 	var storage Storage
-	storage.tasks = models.NewModelTaks()
 
 	return &storage
 
 }
 
-func (s *Storage) List() *[]models.Task {
+func (s *Storage) List() []models.Task {
 
-	return &[]models.Task{}
+	return s.tasks
 
 }
 
-func (s *Storage) Create(models.Task) (*models.Task, error) {
+func (s *Storage) Create(task *models.Task) (*models.Task, error) {
 
-	return nil, nil
+	s.tasks = append(s.tasks, *task)
+
+	return task, nil
 
 }
 
@@ -29,7 +32,7 @@ func (s *Storage) Get(id int) (*models.Task, bool) {
 
 }
 
-func (s *Storage) Update(id int, task models.Task) (*models.Task, error) {
+func (s *Storage) Update(id int, task *models.Task) (*models.Task, error) {
 
 	return nil, nil
 

@@ -10,9 +10,10 @@ func main() {
 
 	h := handlers.NewHandler(storage.NewStorage())
 
-	http.HandleFunc("/tasks", h.TasksCollection)
-	http.HandleFunc("/tasks/", h.TaskItem)
+	mux := http.NewServeMux()
+	mux.HandleFunc("/tasks", h.TasksCollection)
+	mux.HandleFunc("/tasks/", h.TaskItem)
 
-	http.ListenAndServe(":8000", nil)
+	http.ListenAndServe(":8000", mux)
 
 }
