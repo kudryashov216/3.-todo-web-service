@@ -1,3 +1,7 @@
+Задание:Практическое задание «Создание REST API‑сервиса (CRUD задач)»
+Студент: Кудряшов Никита Александрович
+
+
 Для создания задач через curl вам пондадобится PowerShell или CMD Windows. Пример создания задачи:
 CMD - curl.exe -s -X POST -d '{\"title\":\"Work1\",\"done\":true}' http://localhost:8000/tasks 
 PowerShell - Invoke-RestMethod -Method Post -Uri http://localhost:8000/tasks -ContentType "application/json" -Body '{"title":"Work1","done":true}'
