@@ -1,0 +1,31 @@
+[2026-12-02 20:14:45] INFO: IP: 192.168.0.14:50774
+							Method: GET
+							Path: /tasks
+[2026-12-02 20:17:45] INFO: IP: 192.168.0.14:50774
+							Method: GET
+							Path: /tasks/
+[2026-12-02 20:18:15] INFO: IP: 192.168.0.14:50774
+							Method: GET
+							Path: /tasks/
+[2026-12-02 20:18:22] INFO: IP: 192.168.0.14:50774
+							Method: GET
+							Path: /tasks/
+[2026-12-02 20:30:46] INFO: IP: [::1]:54247
+							Method: GET
+							Path: /tasks
+[2026-12-02 20:33:08] INFO: IP: [::1]:53436
+							Method: GET
+							Path: /tasks/
+[2026-12-02 20:34:37] INFO: IP: [::1]:53450
+							Method: GET
+							Path: /tasks
+[2026-12-02 20:38:40] INFO: IP: [::1]:57168
+							Method: GET
+							Path: /tasks/
+[2026-12-02 20:40:24] INFO: IP: [::1]:57472
+							Method: DELETE
+							Path: /tasks/
+[2026-12-02 20:43:08] INFO: IP: [::1]:62280
+							Method: PUT
+							Path: /tasks/
+
