@@ -4,11 +4,15 @@ import (
 	"net/http"
 	"tasks-api/internal/handlers"
 	"tasks-api/internal/storage"
+	"tasks-api/logger"
 )
 
 func main() {
 
-	h := handlers.NewHandler(storage.NewStorage())
+	logger := logger.NewLogger(".\\log.txt")
+	defer logger.CloseLog()
+
+	h := handlers.NewHandler(storage.NewStorage(), logger)
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/tasks", h.TasksCollection)

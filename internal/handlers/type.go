@@ -1,7 +1,11 @@
 package handlers
 
-import "tasks-api/internal/storage"
+import (
+	"tasks-api/internal/intlogger"
+	"tasks-api/internal/storage"
+)
 
 type Handler struct {
-	Store storage.MemStorage
+	Store  storage.MemStorage
+	Logger intlogger.Logger
 }
