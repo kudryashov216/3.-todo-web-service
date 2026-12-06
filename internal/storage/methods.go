@@ -23,6 +23,7 @@ func (s *Storage) Create(task *models.Task) (*models.Task, error) {
 
 	s.isBlocked = true
 	s.tasks = append(s.tasks, *task)
+	s.lastID++
 	s.isBlocked = false
 
 	return task, nil

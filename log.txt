@@ -88,4 +88,85 @@
 [2026-12-06 17:13:35] INFO: IP: [::1]:63088
 							Method: GET
 							Path: GET /tasks/{id}
+[2026-12-06 20:15:33] INFO: IP: [::1]:50969
+							Method: PUT
+							Path: /tasks/1
+[2026-12-06 20:15:40] INFO: IP: [::1]:50969
+							Method: POST
+							Path: /tasks
+[2026-12-06 20:15:46] INFO: IP: [::1]:50969
+							Method: GET
+							Path: /tasks/1
+[2026-12-06 20:15:52] INFO: IP: [::1]:50969
+							Method: POST
+							Path: /tasks
+[2026-12-06 20:15:57] INFO: IP: [::1]:50969
+							Method: GET
+							Path: /tasks/2
+[2026-12-06 20:16:03] INFO: IP: [::1]:50969
+							Method: GET
+							Path: /tasks/1
+[2026-12-06 20:16:09] INFO: IP: [::1]:50969
+							Method: GET
+							Path: /tasks
+[2026-12-06 20:18:17] INFO: IP: [::1]:50987
+							Method: POST
+							Path: /tasks
+[2026-12-06 20:18:19] INFO: IP: [::1]:50987
+							Method: POST
+							Path: /tasks
+[2026-12-06 20:18:20] INFO: IP: [::1]:50987
+							Method: POST
+							Path: /tasks
+[2026-12-06 20:18:33] INFO: IP: [::1]:50987
+							Method: DELETE
+							Path: /tasks/2
+[2026-12-06 20:18:37] INFO: IP: [::1]:50987
+							Method: POST
+							Path: /tasks
+[2026-12-06 20:18:43] INFO: IP: [::1]:50987
+							Method: GET
+							Path: /tasks
+[2026-12-06 20:18:49] INFO: IP: [::1]:50987
+							Method: DELETE
+							Path: /tasks/2
+[2026-12-06 20:19:00] INFO: IP: [::1]:50987
+							Method: GET
+							Path: /tasks/1
+[2026-12-06 20:19:04] INFO: IP: [::1]:50987
+							Method: GET
+							Path: /tasks/3
+[2026-12-06 20:19:05] INFO: IP: [::1]:50987
+							Method: GET
+							Path: /tasks/2
+[2026-12-06 20:19:08] INFO: IP: [::1]:50987
+							Method: GET
+							Path: /tasks/4
+[2026-12-06 20:19:09] INFO: IP: [::1]:50987
+							Method: GET
+							Path: /tasks/5
+[2026-12-06 20:19:27] INFO: IP: [::1]:50987
+							Method: PUT
+							Path: /tasks/1
+[2026-12-06 20:19:31] INFO: IP: [::1]:50987
+							Method: GET
+							Path: /tasks/1
+[2026-12-06 20:19:40] INFO: IP: [::1]:50987
+							Method: DELETE
+							Path: /tasks/1
+[2026-12-06 20:19:43] INFO: IP: [::1]:50987
+							Method: DELETE
+							Path: /tasks/1
+[2026-12-06 20:19:45] INFO: IP: [::1]:50987
+							Method: GET
+							Path: /tasks/1
+[2026-12-06 20:19:49] INFO: IP: [::1]:50987
+							Method: GET
+							Path: /tasks
+[2026-12-06 20:19:56] INFO: IP: [::1]:50987
+							Method: POST
+							Path: /tasks
+[2026-12-06 20:19:58] INFO: IP: [::1]:50987
+							Method: GET
+							Path: /tasks
 
