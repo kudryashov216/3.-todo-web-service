@@ -11,6 +11,7 @@ import (
 	"tasks-api/internal/methods"
 	"tasks-api/internal/models"
 	"tasks-api/internal/storage"
+	"tasks-api/statustemplate"
 )
 
 func NewHandler(storage storage.MemStorage, logger intlogger.Logger) Handlers {
@@ -23,46 +24,76 @@ func (h *Handler) TasksCollection(rw http.ResponseWriter, r *http.Request) {
 
 	method := r.Method
 
-	body, _ := io.ReadAll(r.Body)
+	log := fmt.Sprintf("IP: %s\n\t\t\t\t\t\t\tMethod: %s\n\t\t\t\t\t\t\tPath: %s\n\r", r.RemoteAddr, method, r.URL.Path)
 
-	log := fmt.Sprintf("IP: %s\n\t\t\t\t\t\t\tMethod: %s\n\t\t\t\t\t\t\tPath: %s\n\r", r.RemoteAddr, method, r.Pattern)
-	h.Logger.WriteLog(log)
+	err := h.Logger.WriteLog(log)
+
+	if err != nil {
+		fmt.Printf("Error: %s\n", err)
+	}
 
 	switch method {
 	case methods.GET:
 
-		resp := data.NewResponseWithData(200, "Данные получены успешно!", h.Store.List())
+		resp := data.NewResponseWithData(rw, statustemplate.OK200(), h.Store.List())
+		rw.WriteHeader(200)
 		rw.Write(resp)
 
 	case methods.POST:
 
 		var answer models.Task
 
-		countTasks := len(h.Store.List()) + 1
-
-		err := json.Unmarshal(body, &answer)
+		body, err := io.ReadAll(r.Body)
 
 		if err != nil {
-			resp := data.NewResponseStatus(500, "Internal Server Error")
+			resp := data.NewResponseStatus(rw, statustemplate.InternalServerError500())
+			rw.WriteHeader(500)
 			rw.Write(resp)
 			return
 		}
 
-		task := models.NewTask(countTasks, answer)
+		NewID := h.Store.GetLastID() + 1
+
+		err = json.Unmarshal(body, &answer)
+
+		if err != nil {
+			resp := data.NewResponseStatus(rw, statustemplate.InternalServerError500())
+			rw.WriteHeader(500)
+			rw.Write(resp)
+			return
+		}
+
+		if !data.InputDataIsValid(&answer) {
+			resp := data.NewResponseStatus(rw, statustemplate.BadRequest400())
+			rw.WriteHeader(400)
+			rw.Write(resp)
+			return
+		}
+
+		task := models.NewTask(NewID, answer)
+
+		for {
+			if !h.Store.StorageIsBlocked() {
+				break
+			}
+		}
+
 		_, err = h.Store.Create(task)
 
 		if err != nil {
-			resp := data.NewResponseStatus(500, "Internal Server Error")
+			resp := data.NewResponseStatus(rw, statustemplate.InternalServerError500())
+			rw.WriteHeader(500)
 			rw.Write(resp)
 			return
 		}
 
-		resp := data.NewResponseWithData(201, "Задача успешно создана!", task)
-
+		resp := data.NewResponseWithData(rw, statustemplate.Created201(), task)
+		rw.WriteHeader(201)
 		rw.Write(resp)
 
 	default:
-		resp := data.NewResponseStatus(405, "Данный метод не поддерживается!")
+		resp := data.NewResponseStatus(rw, statustemplate.MethodNotAllowed405())
+		rw.WriteHeader(405)
 		rw.Write(resp)
 	}
 
@@ -72,10 +103,20 @@ func (h *Handler) TaskItem(rw http.ResponseWriter, r *http.Request) {
 
 	method := r.Method
 
-	id, _ := strconv.Atoi(r.URL.Query().Get("id"))
+	id, err := strconv.Atoi(r.PathValue("id"))
 
-	log := fmt.Sprintf("IP: %s\n\t\t\t\t\t\t\tMethod: %s\n\t\t\t\t\t\t\tPath: %s\n\r", r.RemoteAddr, method, r.Pattern)
-	h.Logger.WriteLog(log)
+	if err != nil {
+		http.Error(rw, "invalid task id", http.StatusBadRequest)
+		return
+	}
+
+	log := fmt.Sprintf("IP: %s\n\t\t\t\t\t\t\tMethod: %s\n\t\t\t\t\t\t\tPath: %s\n\r", r.RemoteAddr, method, r.URL.Path)
+
+	err = h.Logger.WriteLog(log)
+
+	if err != nil {
+		fmt.Printf("Error: %s\n", err)
+	}
 
 	switch method {
 	case methods.GET:
@@ -83,36 +124,40 @@ func (h *Handler) TaskItem(rw http.ResponseWriter, r *http.Request) {
 		task, ok := h.Store.Get(id)
 
 		if !ok {
-			resp := data.NewResponseWithData(404, "Failed!", "Null")
+			resp := data.NewResponseWithData(rw, statustemplate.NotFound404(), "Null")
+			rw.WriteHeader(404)
 			rw.Write(resp)
 			return
 		}
 
-		resp := data.NewResponseWithData(200, "Ok!", task)
+		resp := data.NewResponseWithData(rw, statustemplate.OK200(), task)
+		rw.WriteHeader(200)
 		rw.Write(resp)
 
 	case methods.DELETE:
 
-		var status int
+		var status statustemplate.Status
 
 		err := h.Store.Delete(id)
 
 		if err != nil {
 
 			if err.Error() == "Internal Server Error" {
-				status = 500
+				status = statustemplate.InternalServerError500()
 			} else {
-				status = 404
+				status = statustemplate.NotFound404()
 			}
 
-			resp := data.NewResponseStatus(status, err.Error())
+			resp := data.NewResponseStatus(rw, status)
+			rw.WriteHeader(status.Status)
 			rw.Write(resp)
 
 			return
 
 		}
 
-		resp := data.NewResponseStatus(200, "Удаление задачи прошло успешно!")
+		resp := data.NewResponseStatus(rw, statustemplate.OK200())
+		rw.WriteHeader(200)
 		rw.Write(resp)
 
 	case methods.PUT:
@@ -121,10 +166,24 @@ func (h *Handler) TaskItem(rw http.ResponseWriter, r *http.Request) {
 
 		body, err := io.ReadAll(r.Body)
 
-		json.Unmarshal(body, &newTask)
+		if err != nil {
+			resp := data.NewResponseStatus(rw, statustemplate.InternalServerError500())
+			rw.WriteHeader(500)
+			rw.Write(resp)
+		}
+
+		err = json.Unmarshal(body, &newTask)
 
 		if err != nil {
-			resp := data.NewResponseStatus(500, "Internal Server Error")
+			resp := data.NewResponseStatus(rw, statustemplate.InternalServerError500())
+			rw.WriteHeader(500)
+			rw.Write(resp)
+			return
+		}
+
+		if !data.InputDataIsValid(&newTask) {
+			resp := data.NewResponseStatus(rw, statustemplate.BadRequest400())
+			rw.WriteHeader(400)
 			rw.Write(resp)
 			return
 		}
@@ -132,16 +191,19 @@ func (h *Handler) TaskItem(rw http.ResponseWriter, r *http.Request) {
 		task, err := h.Store.Update(id, &newTask)
 
 		if err != nil {
-			resp := data.NewResponseStatus(404, err.Error())
+			resp := data.NewResponseStatus(rw, statustemplate.BadRequest400())
+			rw.WriteHeader(404)
 			rw.Write(resp)
 			return
 		}
 
-		resp := data.NewResponseWithData(200, "Ok", task)
+		resp := data.NewResponseWithData(rw, statustemplate.OK200(), task)
+		rw.WriteHeader(200)
 		rw.Write(resp)
 
 	default:
-		resp := data.NewResponseStatus(405, "Данный метод не поддерживается!")
+		resp := data.NewResponseStatus(rw, statustemplate.MethodNotAllowed405())
+		rw.WriteHeader(405)
 		rw.Write(resp)
 	}
 

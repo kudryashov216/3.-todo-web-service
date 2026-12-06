@@ -28,4 +28,64 @@
 [2026-12-02 20:43:08] INFO: IP: [::1]:62280
 							Method: PUT
 							Path: /tasks/
+[2026-12-06 16:52:50] INFO: IP: [::1]:62942
+							Method: POST
+							Path: /tasks
+[2026-12-06 16:54:09] INFO: IP: [::1]:62950
+							Method: POST
+							Path: /tasks
+[2026-12-06 16:54:25] INFO: IP: [::1]:62950
+							Method: GET
+							Path: /tasks
+[2026-12-06 16:55:38] INFO: IP: [::1]:62950
+							Method: GET
+							Path: /tasks/{id}
+[2026-12-06 16:56:24] INFO: IP: [::1]:62950
+							Method: GET
+							Path: /tasks/{id}
+[2026-12-06 16:59:32] INFO: IP: [::1]:62985
+							Method: POST
+							Path: /tasks
+[2026-12-06 16:59:34] INFO: IP: [::1]:62985
+							Method: GET
+							Path: /tasks/
+[2026-12-06 17:10:04] INFO: IP: [::1]:63067
+							Method: POST
+							Path: /tasks
+[2026-12-06 17:10:06] INFO: IP: [::1]:63067
+							Method: GET
+							Path: /tasks/
+[2026-12-06 17:12:08] INFO: IP: [::1]:63088
+							Method: POST
+							Path: /tasks
+[2026-12-06 17:12:15] INFO: IP: [::1]:63088
+							Method: GET
+							Path: GET /tasks/{id}
+[2026-12-06 17:12:27] INFO: IP: [::1]:63088
+							Method: DELETE
+							Path: DELETE /tasks/{id}
+[2026-12-06 17:12:30] INFO: IP: [::1]:63088
+							Method: GET
+							Path: GET /tasks/{id}
+[2026-12-06 17:12:35] INFO: IP: [::1]:63088
+							Method: DELETE
+							Path: DELETE /tasks/{id}
+[2026-12-06 17:12:43] INFO: IP: [::1]:63088
+							Method: POST
+							Path: /tasks
+[2026-12-06 17:12:45] INFO: IP: [::1]:63088
+							Method: DELETE
+							Path: DELETE /tasks/{id}
+[2026-12-06 17:12:47] INFO: IP: [::1]:63088
+							Method: POST
+							Path: /tasks
+[2026-12-06 17:12:48] INFO: IP: [::1]:63088
+							Method: GET
+							Path: GET /tasks/{id}
+[2026-12-06 17:13:30] INFO: IP: [::1]:63088
+							Method: PUT
+							Path: PUT /tasks/{id}
+[2026-12-06 17:13:35] INFO: IP: [::1]:63088
+							Method: GET
+							Path: GET /tasks/{id}
 

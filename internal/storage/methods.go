@@ -21,7 +21,9 @@ func (s *Storage) List() []models.Task {
 
 func (s *Storage) Create(task *models.Task) (*models.Task, error) {
 
+	s.isBlocked = true
 	s.tasks = append(s.tasks, *task)
+	s.isBlocked = false
 
 	return task, nil
 
@@ -82,6 +84,18 @@ func (s *Storage) Delete(id int) error {
 	}
 
 	return nil
+
+}
+
+func (s *Storage) StorageIsBlocked() bool {
+
+	return s.isBlocked == true
+
+}
+
+func (s *Storage) GetLastID() int {
+
+	return s.lastID
 
 }
 

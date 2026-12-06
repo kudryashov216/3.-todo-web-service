@@ -41,12 +41,3 @@ func (l *LLogger) ReadLog() (string, error) {
 
 	return string(data), nil
 }
-
-func (l *LLogger) CloseLog() {
-	close(&l)
-}
-
-func close(l **LLogger) {
-
-	l = nil
-}
